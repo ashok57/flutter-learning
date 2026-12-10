@@ -1,5 +1,7 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 void main() {
   runApp(const MyApp());
@@ -27,7 +29,7 @@ class ColorChangerPage extends StatefulWidget {
 }
 
 class _ColorChangerPageState extends State<ColorChangerPage> {
-  Color backgroundColor = Colors.white;
+  Color backgroundColor = Colors.black;
   final Random random = Random();
 
   // Button position and size
@@ -51,11 +53,11 @@ class _ColorChangerPageState extends State<ColorChangerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: backgroundColor,
-      // LayoutBuilder tells us how big the screen area is
+
       body: LayoutBuilder(
-        builder: (context, constraints) {
-          final maxX = constraints.maxWidth - buttonWidth;
-          final maxY = constraints.maxHeight - buttonHeight;
+        builder: (context, Constraints) {
+          final maxX = Constraints.maxWidth - buttonWidth;
+          final maxY = Constraints.maxHeight - buttonHeight;
 
           return Stack(
             children: [
@@ -65,7 +67,6 @@ class _ColorChangerPageState extends State<ColorChangerPage> {
                 child: GestureDetector(
                   onPanUpdate: (details) {
                     setState(() {
-                      // Move by the finger's change, but keep inside the screen
                       x = (x + details.delta.dx).clamp(0.0, maxX);
                       y = (y + details.delta.dy).clamp(0.0, maxY);
                     });
